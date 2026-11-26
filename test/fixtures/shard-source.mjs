@@ -4,7 +4,7 @@
 //
 // Lint rules match one layout: a single-shard file `src/<local>` reads as `src/shards/<slug>/<local>` (its source path).
 // Debt keys (lint/ratchet.json, runtime-performance.json) use that form too, so a repo's keys survive the move to `src/`.
-// Anything that opens the file on disk uses its real path; scripts/blender/targets.json may name either form.
+// Anything that opens the file on disk uses its real path; src/blender/targets.json may name either form.
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, relative, resolve, sep } from 'node:path';
 
