@@ -33,7 +33,7 @@ export function floorBoxScene(): Group {
     span('well.parapet', WELL.x0, Y0 + 1.12, RIM.z0 - 0.1, WELL.x1, Y0 + 3.2, RIM.z0 + 0.1),
     span('well.west-wall', WELL.x0 - 1, Y0, RIM.z0 - 0.25, WELL.x0, Y0 + 40, WELL.z1),
     span('well.back-wall', WELL.x0, Y0, WELL.z1, WELL.x1, Y0 + 40, WELL.z1 + 1),
-    // NET-LAG (meta docs/plans/NET-LAG-PLAN.md): the drawn balustrade's stone along the square and the street (squareParts
+    // NET-LAG (meta docs/plans-jake/NET-LAG-PLAN.md): the drawn balustrade's stone along the square and the street (squareParts
     // WELL_RUNS, its 0.62 m plinth up to the caps' +1.12). Without it a walker slid its feet past the slab's edge under the
     // square's cap and hung on that edge, where the page and the room (never the same collider order) parted by up to a
     // metre; along the street it walked through the drawn stone into the Well.

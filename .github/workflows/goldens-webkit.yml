@@ -1,6 +1,6 @@
 name: goldens-webkit
 
-# SH-nine-3 (meta docs/plans/test-coverage/SHARD-REPOS.md): Nine's 24 golden
+# SH-nine-3 (meta docs/plans-jake/test-coverage/SHARD-REPOS.md): Nine's 24 golden
 # cameras in WebKit, every night. The iPhone is WebKit on Apple's GPU, and
 # Nine once shipped there with walls and floors missing after Chromium pixel
 # diffs passed. The Mac mini that shoots the Chromium goldens has no logged-in

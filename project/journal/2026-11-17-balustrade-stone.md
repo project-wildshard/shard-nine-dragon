@@ -1,6 +1,6 @@
 # 2026-11-17 — the balustrade's stone collides
 
-- NET-LAG (meta docs/plans/NET-LAG-PLAN.md), opus-netlag3. Staging v0.1.37
+- NET-LAG (meta docs/plans-jake/NET-LAG-PLAN.md), opus-netlag3. Staging v0.1.37
   corrected a Chromium sprint along the square's balustrade 114 times a
   minute (worst 2.76 m): the room kept the feet at y 125 while the page
   bounced 1 to 40 cm and fell behind.

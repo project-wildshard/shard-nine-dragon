@@ -1,12 +1,12 @@
 # shard-nine-dragon: decisions
 
 Living doc. Decisions that bind this repo, newest last. Cross-repo decisions
-(J-numbers) are Jake's, from `Raynos/project-wildshard-meta` `docs/plans/MULTI-REPO-SAGA/decisions/`;
+(J-numbers) are Jake's, from `Raynos/project-wildshard-meta` `docs/plans-jake/MULTI-REPO-SAGA/decisions/`;
 this repo's own decisions are D-numbers.
 
 ## Cross-repo (J)
 
-- **J3**: **The shardfile is the raw format**: a tarball of JSON + assets that authors upload. The engine does not run on it. The build **cooks** it into **runtime packs**, which are GPU- and physics-ready and keyed by shardfile hash + engine build (singleplayer DOWNLOAD, `docs/plans/DOWNLOAD.md:152-158`)
+- **J3**: **The shardfile is the raw format**: a tarball of JSON + assets that authors upload. The engine does not run on it. The build **cooks** it into **runtime packs**, which are GPU- and physics-ready and keyed by shardfile hash + engine build (singleplayer DOWNLOAD, `docs/plans-jake/DOWNLOAD.md:152-158`)
 - **J7**: `shardfile` holds spec + validator. The bake/build CLI goes to `sharddev`
 - **J13**: Large binaries go to R2; sources and small files stay in git
 - **J21**: The **author SDK** (what shard generators import) lives in **`sharddev`**, which re-exports what it needs from `engine`

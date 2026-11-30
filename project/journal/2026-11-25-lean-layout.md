@@ -2,7 +2,7 @@
 
 > Written by: Claude
 
-repo-kit's `docs/plans/opus-2026-11-25-shard-lean-layout.md`, row R1,
+repo-kit's `docs/plans-jake/opus-2026-11-25-shard-lean-layout.md`, row R1,
 moves this repo to the lean layout in three steps.
 
 Step 1, on the old layout:

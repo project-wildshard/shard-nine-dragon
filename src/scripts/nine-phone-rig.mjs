@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// NINE-DRAGON-BENCHMAX (meta docs/plans/NINE-DRAGON-BENCHMAX-PLAN.md, NB8), the phone-tier triangle budget: the
+// NINE-DRAGON-BENCHMAX (meta docs/plans-jake/NINE-DRAGON-BENCHMAX-PLAN.md, NB8), the phone-tier triangle budget: the
 // first-person rig's phone copy. The engine's phone tier fetches `name.phone.glb` in place of `name.glb` wherever the build
 // has one (engine src/client/engine/boot/bytes.ts `phoneUrl`), so this writes `fp-rig.phone.glb` beside the authored rig
 // and the desktop keeps the original bytes.

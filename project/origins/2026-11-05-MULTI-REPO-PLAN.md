@@ -20,7 +20,7 @@ Split the singleplayer monorepo into repos under a private `project-wildshard` G
 - **uploads, dev tools and the marketing site** each have their own repo, CI and deploy.
 
 This plan covers *repo layout and migration order*. It is not the one-world / crossings MMO plan, which Jake keeps
-for himself (singleplayer `docs/plans/decisions.md` G828, G1011). It does not build rooms, netcode or persistence
+for himself (singleplayer `docs/plans-jake/decisions.md` G828, G1011). It does not build rooms, netcode or persistence
 (G41; `docs/design/mmo/MMO-REQUIREMENTS.md` T5). The meta repo stays as it is.
 
 ## 2. Decisions (Jake, 2026-11-04)
@@ -29,7 +29,7 @@ for himself (singleplayer `docs/plans/decisions.md` G828, G1011). It does not bu
 |---|---|
 | J1 | **One `engine` repo** with `shared/`, `client/` and `server/` folders, lint that keeps client and server completely separate, and build targets that output the client and server as separate things. It replaces the earlier `mmo-server`, `mmo-client` and `protocol` repos |
 | J2 | Client never imports server code and server never imports client code; both import `shared/` (as Source's `game/shared` is built into both DLLs) |
-| J3 | **The shardfile is the raw format**: a tarball of JSON + assets that authors upload. The engine does not run on it. The build **cooks** it into **runtime packs**, which are GPU- and physics-ready and keyed by shardfile hash + engine build (singleplayer DOWNLOAD, `docs/plans/DOWNLOAD.md:152-158`) |
+| J3 | **The shardfile is the raw format**: a tarball of JSON + assets that authors upload. The engine does not run on it. The build **cooks** it into **runtime packs**, which are GPU- and physics-ready and keyed by shardfile hash + engine build (singleplayer DOWNLOAD, `docs/plans-jake/DOWNLOAD.md:152-158`) |
 | J4 | Replication is **declared on entity state**, like Source SendTables or Unreal `Replicated` properties; snapshots and deltas are generated from it |
 | J5 | The server owns the sim. The client renders, takes input, predicts its own character and interpolates everything else |
 | J6 | `api-server`: shard upload and download for authors, `sharddev` and the server. A thin wrapper around Cloudflare R2 for now. It also gets all the Vercel functions (`api/`) |

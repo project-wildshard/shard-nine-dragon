@@ -43,7 +43,7 @@ goes in `tmp/<task>/` and is deleted when done.
 - `kit/cli/`: the CLI (`--version`, `--help`; commands arrive with the import).
 - `kit/test/helpers/`: shared test helpers; `git.ts` makes real git repos in temp dirs.
 - `src/scripts/`: repo tooling (asks, md-wrap), plain JS.
-- `docs/`: living docs. `docs/plans/` is the queue, `docs/tasks/asks/`
+- `docs/`: living docs. `docs/plans-jake/` is the queue, `docs/tasks/asks/`
   the receipts.
 - `project/`: history. `journal/`, `origins/` (the meta-repo plans this
   repo came from), `archive/`.

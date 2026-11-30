@@ -4,7 +4,7 @@
 
 > **State:** living, 2026-11-16, `@wildshard/sdk` 0.3.x (SHARD-AUTHORING SA13; SHARD-SOURCE SS-NE rows). This file ships in the
 > package and `wildshard new` copies it into every new project. Steps marked **not built yet** name the plan row
-> (meta repo `docs/plans/SHARD-AUTHORING-PLAN.md`) that builds them; until then, do what that step says instead.
+> (meta repo `docs/plans-jake/SHARD-AUTHORING-PLAN.md`) that builds them; until then, do what that step says instead.
 
 This guide is for people and agents making a Wildshard shard. Read sections 1 and 2 first; use the rest when you need
 it. Facts that change with every release (each budget's number, each command's flags) are not copied here: each one
@@ -2046,7 +2046,7 @@ Each primitive's version is its section's version, the `@N` in its row of `shard
 additive, and a removal is announced a release ahead.
 
 Some primitives have no section yet: they are opened as they are, switched on by naming their host in
-`server/native-assembly.json`, until their plan row (meta repo `docs/plans/ONE-FORMAT-PLAN.md`, named below) gives
+`server/native-assembly.json`, until their plan row (meta repo `docs/plans-jake/ONE-FORMAT-PLAN.md`, named below) gives
 them one. Every page says which.
 
 ### `collision`
