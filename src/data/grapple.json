@@ -70,8 +70,8 @@
   },
   "toasts": {
     "miss": "FEI ZHUA MISSED · REELING",
-    "armedTouch": "FEI ZHUA READY · FIRE TO SHOOT",
-    "armedDesk": "FEI ZHUA READY · JUMP TO FIRE",
+    "armedTouch": "FEI ZHUA · NO RING LOCKED · FIRE TO SHOOT",
+    "armedDesk": "FEI ZHUA · NO RING LOCKED · JUMP TO FIRE",
     "lockedTouch": "DRAGON HOOK LOCKED · ZIP TO FLY",
     "lockedDesk": "DRAGON HOOK LOCKED · JUMP TO ZIP"
   },
