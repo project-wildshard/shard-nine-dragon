@@ -94,7 +94,7 @@ through the engine browser lane with the exact preparation preview:
 
 ```sh
 WILDSHARD_PREPARATION_URL=http://127.0.0.1:<preview-port> \
-  ../engine/scripts/browser-lane.sh pnpm pack:shards
+  pnpm exec wildshard lane browser -- pnpm pack:shards
 ```
 
 The recipe refuses an unprepared draft without that URL, or measures the
@@ -115,3 +115,10 @@ The engine0.1.2 extension declares its installed author-tool dependencies;
 source pins and package resolution records stay unchanged.
 The literal dev command still refuses its generation-inventory root before
 browser startup. A build or headless play proof does not close that gap.
+
+## Goldens
+
+The 24-camera look board against `art/goldens/` is engine's `goldens`
+skill, run from the engine checkout (`../engine`), for a shard change
+as for an engine one. The `wildshard-goldens` skill here refreshes the
+hero and the proof tape, not this board.

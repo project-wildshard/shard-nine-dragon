@@ -1,4 +1,4 @@
-// Run through scripts/browser-lane.sh. Native WebKit pixels are committed; shard file intake is portable.
+// Run through `wildshard lane browser`. Native WebKit pixels are committed; shard file intake is portable.
 import { resolve } from 'node:path';
 import { readBoundedFile } from '@wildshard/sdk/sourceReader';
 // oxlint-disable-next-line wildshard/layer -- Engine 0.1.42 predates the SDK dev package layer.
