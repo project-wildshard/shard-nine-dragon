@@ -123,7 +123,7 @@ const REST_VIEW: Readonly<Record<string, number>> = (() => {
   return { eyeX: 0.95, eyeY: 126.6, eyeZ: 7.5, rootX: 0, rootY: 0, rootZ: 0, near: 0.1, p11, p00: p11 / (16 / 9) };
 })();
 function restUniform(path: readonly (string | number)[]): number {
-  const [name, , part] = path, row = typeof name === 'string' ? (SHARED_ROWS[name] as Row | undefined) : undefined;
+  const [name, , part] = path, row = typeof name === 'string' ? SHARED_ROWS[name] : undefined;
   if (row === undefined) return 0;
   if (typeof row === 'number') return row;
   if ('rgb' in row) { const c = new Color(row.rgb); return part === 'g' ? c.g : part === 'b' ? c.b : c.r; }
