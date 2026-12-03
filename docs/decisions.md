@@ -6,11 +6,11 @@ this repo's own decisions are D-numbers.
 
 ## Cross-repo (J)
 
-- **J3**: **The shardfile is the raw format**: a tarball of JSON + assets that authors upload. The engine does not run on it. The build **cooks** it into **runtime packs**, which are GPU- and physics-ready and keyed by shardfile hash + engine build (singleplayer DOWNLOAD, `docs/plans-jake/DOWNLOAD.md:152-158`)
-- **J7**: `shardfile` holds spec + validator. The bake/build CLI goes to `sharddev`
-- **J13**: Large binaries go to R2; sources and small files stay in git
-- **J21**: The **author SDK** (what shard generators import) lives in **`sharddev`**, which re-exports what it needs from `engine`
-- **J27**: **`api-server` depends only on `shardfile`.** It validates uploaded shardfiles, stores them in R2, and tells the MMO server (the engine's server target) that a new shardfile exists. **Only the MMO server cooks.** `api-server` never runs or imports engine code
+- **Jake's 2026-11-04 decision**: **The shardfile is the raw format**: a tarball of JSON + assets that authors upload. The engine does not run on it. The build **cooks** it into **runtime packs**, which are GPU- and physics-ready and keyed by shardfile hash + engine build (singleplayer DOWNLOAD, `docs/plans-jake/DOWNLOAD.md:152-158`)
+- **Jake's 2026-11-04 decision**: `shardfile` holds spec + validator. The bake/build CLI goes to `sharddev`
+- **Jake's 2026-11-04 decision**: Large binaries go to R2; sources and small files stay in git
+- **Jake's 2026-11-04 decision**: The **author SDK** (what shard generators import) lives in **`sharddev`**, which re-exports what it needs from `engine`
+- **Jake's 2026-11-04 decision**: **`api-server` depends only on `shardfile`.** It validates uploaded shardfiles, stores them in R2, and tells the MMO server (the engine's server target) that a new shardfile exists. **Only the MMO server cooks.** `api-server` never runs or imports engine code
 
 ## This repo (D)
 
@@ -18,7 +18,7 @@ this repo's own decisions are D-numbers.
   `project/journal/` entry (from greenroom; `.githooks/pre-commit`).
 - **D27**: 2026-11-04: main only: no branches, no worktrees, every
   agent commits on `main` by pathspec (from greenroom).
-  Replaced for plan work by J240/J290 (2026-11-12): a plan may use
+  Replaced for plan work by Jake's decisions of 2026-11-10 and 2026-11-12 (2026-11-12): a plan may use
   `.worktrees/<slug>` on `plan/<slug>`, pushed and landed only by
   `land`; everything else still commits on `main`.
 - **D28**: 2026-11-05: lint is the strictest of greenroom and
