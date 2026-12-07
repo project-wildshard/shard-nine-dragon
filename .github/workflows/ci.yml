@@ -359,9 +359,31 @@ jobs:
         run: |
           NODE_OPTIONS="--import=./test/ci/memory-boot-observation.mjs" \
             pnpm exec wildshard memory out/nine-dragon-stack --out=tmp/ci21/nine-memory.json
+      # The cold cook encodes every texture: 1372 s on db6a2e6, then 1660 s on 739e858 past the test's 1500 s clock, while the
+      # shared cook service cooks the same head in 15 to 29 s from kept encodes. Each kept encode is keyed by everything it
+      # depends on (engine src/cook/game/encodeCache.ts), so a hit is the file a cold encode makes; every cook phase still
+      # runs and the spawn-part cache stays cold. Engine's nightly keeps its encodes the same way.
+      - name: Restore the cook's texture encodes
+        id: cook-encodes
+        if: steps.ring2.outputs.play == 'true'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/wildshard/cook-encodes
+          key: nine-cook-encodes-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'src/**') }}
+          restore-keys: |
+            nine-cook-encodes-${{ runner.os }}-
       - name: Cook, grapple and restore from server files
         if: steps.ring2.outputs.play == 'true'
-        run: node --test test/ci/cook-play.test.mjs
+        run: |
+          mkdir -p "$HOME/.cache/wildshard/cook-encodes"
+          COOK_ENCODE_CACHE="$HOME/.cache/wildshard/cook-encodes" node --test test/ci/cook-play.test.mjs
+      # Kept even when the test's clock runs out: the encodes a timed-out try made let the next run finish.
+      - name: Keep the cook's texture encodes
+        if: always() && steps.ring2.outputs.play == 'true' && steps.cook-encodes.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/wildshard/cook-encodes
+          key: ${{ steps.cook-encodes.outputs.cache-primary-key }}
       - name: Keep raw CI21 proof
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

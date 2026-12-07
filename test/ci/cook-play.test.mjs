@@ -24,6 +24,16 @@ const { serverReadsFile } = await import('@wildshard/format/serverReads');
 const {loadRapier}=await import('@wildshard/sdk/headless/physics/rapier');
 const require=createRequire(import.meta.url);
 
+// The cold cook ran 1660 s past this test's 1500 s clock (739e858): ci keeps the cook's texture encodes between runs,
+// including a run that times out, and hands them to this test through COOK_ENCODE_CACHE.
+test('ring-2-cook keeps its texture encodes between runs, even past a timeout',()=>{
+ const flow=readFileSync('.github/workflows/ci.yml','utf8'),job=flow.slice(flow.indexOf('\n  ring-2-cook:\n'));
+ const restore=job.indexOf('uses: actions/cache/restore@'),cook=job.indexOf('node --test test/ci/cook-play.test.mjs'),save=job.indexOf('uses: actions/cache/save@');
+ assert.ok(restore>0&&restore<cook&&cook<save,'restore, then the cook, then save');
+ assert.match(job,/COOK_ENCODE_CACHE="\$HOME\/\.cache\/wildshard\/cook-encodes" node --test test\/ci\/cook-play\.test\.mjs/u);
+ assert.match(job.slice(job.lastIndexOf('- name:',save),save),/if: always\(\)/u,'saved even when the cook times out');
+});
+
 test('the real cooked Nine earns grapple and resumes using only served server files',{timeout:1_500_000},async()=>{
  const parent=process.env.WS_PROOF_SCRATCH??tmpdir();mkdirSync(parent,{recursive:true});
  const root=mkdtempSync(join(parent,'nine-cook-')),worlds=[];
