@@ -37,11 +37,11 @@
     "@gltf-transform/core": "4.5.0",
     "@gltf-transform/extensions": "4.5.0",
     "@types/three": "0.186.0",
-    "@wildshard/build": "0.9.17",
-    "@wildshard/cli": "0.9.17",
-    "@wildshard/dev": "0.9.17",
-    "@wildshard/format": "npm:@wildshard/shard-format@0.86.0",
-    "@wildshard/sdk": "0.9.17",
+    "@wildshard/build": "0.9.19",
+    "@wildshard/cli": "0.9.19",
+    "@wildshard/dev": "0.9.19",
+    "@wildshard/format": "npm:@wildshard/shard-format@0.87.1",
+    "@wildshard/sdk": "0.9.19",
     "meshoptimizer": "1.2.0",
     "three": "0.186.0",
     "valibot": "1.5.0",
@@ -50,7 +50,7 @@
   "devDependencies": {
     "@types/node": "24.3.1",
     "@typescript/typescript6": "6.0.2",
-    "@wildshard/dev": "0.9.17",
+    "@wildshard/dev": "0.9.19",
     "npm-bin-deps": "2.2.0",
     "oxlint": "1.89.0",
     "playwright": "1.65.0",
@@ -143,11 +143,11 @@
     "overrides": {
       "binaryen": "npm:@pre-bundled/binaryen@132.0.0-patch-1",
       "assemblyscript>binaryen": "npm:@pre-bundled/binaryen@131.0.0-nightly.20260721-patch-1",
-      "@wildshard/format": "npm:@wildshard/shard-format@0.86.0",
-      "@wildshard/kit": "0.9.17",
-      "@wildshard/upload": "0.9.17",
-      "@wildshard/engine": "0.1.123",
-      "@wildshard/shard-format": "0.86.0"
+      "@wildshard/format": "npm:@wildshard/shard-format@0.87.1",
+      "@wildshard/kit": "0.9.19",
+      "@wildshard/upload": "0.9.19",
+      "@wildshard/engine": "0.1.124",
+      "@wildshard/shard-format": "0.87.1"
     }
   },
   "binDependencies": {
@@ -157,7 +157,7 @@
   },
   "binDependenciesInstaller": "pnpm",
   "wildshard": {
-    "migrated": "0.9.17"
+    "migrated": "0.9.19"
   },
   "binDependenciesProjectSettings": false
 }
