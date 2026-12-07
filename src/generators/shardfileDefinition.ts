@@ -81,7 +81,7 @@ const worldLibrary = world.shardfile.library.filter(hash => !fine.has(hash));
 const base = emptyShardfile({ slug: 'nine-dragon-stack', name: 'Nine Dragon Stack', author: 'Wildshard', revision: 1, seed: 0x9d2a });
 const kinds = kitKindFiles(withRestingParams), crowd = crowdGraphFile(withRestingParams);
 const library = new Set([...worldLibrary, ...heldGraphFiles.library, ...kinds.map(row => row.file.hash), crowd.file.hash]), charged = [...world.shardfile.files.filter(file => library.has(file.hash)), ...heldGraphFiles.files, ...kinds.map(row => row.file), crowd.file];
-const courseBytes=courseProgram.blob.bytes.byteLength, courseMemory=courseBytes+courseProgram.script.pages*65536*2;
+const courseBytes=courseProgram.blob.bytes.byteLength, courseMemory=courseBytes+courseProgram.row.pages*65536*2;
 const navigationResident = navigation.files.reduce((sum, file) => sum + file.decoded, 0);
 // the movers view module's memory (behaviour/movers.as, its pages twice: the client lane's image and its rewind copy)
 const viewMemory = movers.pages * 65536 * 2;

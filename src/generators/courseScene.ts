@@ -171,5 +171,5 @@ function target(row: HookCourseRow, x: number, y: number, z: number, r: number):
 }
 
 /** Bind this invocation's admitted contract to the unchanged course presentation and controller. */
-export function grappleCourseScene(row: HookCourseRow, program: Pick<NinePracticeProgram, 'script'>): HookPracticeLayout { const origin = new THREE.Vector3(); const {root,colliders}=build(row,origin); const hooks=hookCourseHooks(row);return { program: { script: program.script, bytes: '' }, sampleEpsilon:1e-9, frame: practiceFrame(row), presentation: captureCourse(root,colliders,courseMap(row,origin)), hooks, course: row,
+export function grappleCourseScene(row: HookCourseRow, practice: Pick<NinePracticeProgram, 'program'>): HookPracticeLayout { const origin = new THREE.Vector3(); const {root,colliders}=build(row,origin); const hooks=hookCourseHooks(row);return { program: practice.program, sampleEpsilon:1e-9, frame: practiceFrame(row), presentation: captureCourse(root,colliders,courseMap(row,origin)), hooks, course: row,
 controller:{title:row.title,chip:row.chip,piece:{id:row.piece.id,name:row.piece.name,file:row.piece.file,surface:'metal'},center:{kind:'spawn'},entry:{kind:'grapple',hooks:hooks.map(({x,y,z})=>({x,y,z}))},view:{kind:'checkpoints',pads:row.pads.map(pad=>pad.label),goals:row.run.goals,words:row.words}} }; }

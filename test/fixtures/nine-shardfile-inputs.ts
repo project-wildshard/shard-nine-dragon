@@ -6,23 +6,23 @@ import { createProjectGeneration } from '@wildshard/sdk/projectGeneration';
 import { readNineShardfileInputs } from '../../src/generators/shardfile';
 import { nineShardfileFrom } from '../../src/generators/shardfileDefinition';
 import courseSource from '@wildshard/sdk/commons/scripts/course.as?raw';
-import { courseProgramInputs } from '@wildshard/sdk/commons/courseProgram';
-import { encodeCanonicalJson, hashImmutableBytes } from '@wildshard/format/immutable';
-import { ninePracticeRows, ninePracticeBytes } from './nine-practice-program';
+import { hashImmutableBytes } from '@wildshard/format/immutable';
+import { ninePracticeStepId } from '../../src/generators/practiceProgram';
+import { ninePracticeV2Json, ninePracticeV2Bytes } from './nine-practice-program';
 import { runSnapshot } from './runSnapshot';
 
 // DOM suites consume the independently pinned course as a checked cache hit. Real cold
 // compilation remains covered by the Node producer/source-output suites.
 const courseText = courseSource, text = new TextEncoder();
-if (hashImmutableBytes(text.encode(courseText)) !== ninePracticeRows.script.sourceHash) throw new Error('Practice fixture program has stale source');
-const practiceId = `practice-${hashImmutableBytes(text.encode(encodeCanonicalJson([courseProgramInputs('checkpoints').row, courseText])))}`;
+if (hashImmutableBytes(text.encode(courseText)) !== (JSON.parse(ninePracticeV2Json) as { script: { sourceHash: string } }).script.sourceHash) throw new Error('Practice fixture program has stale source');
+const practiceId = ninePracticeStepId();
 
 async function sourceInputs(): Promise<Awaited<ReturnType<typeof readNineShardfileInputs>>> {
   mkdirSync('tmp', { recursive: true }); const cache = mkdtempSync(resolve('tmp', 'nine-declaration-'));
   try {
     const ctx = createProjectGeneration(resolve('src'), 'b'.repeat(64), new Map(), cache, [{ prefix: '/assets/', directory: resolve('src/static/assets') }]);
     return await readNineShardfileInputs({ ...ctx, cached: (step, produce) => step.id === practiceId
-      ? Promise.resolve(new Map([['practice.json', text.encode(encodeCanonicalJson(ninePracticeRows))], ['practice.wasm', Uint8Array.from(ninePracticeBytes)]]))
+      ? Promise.resolve(new Map([['practice.json', text.encode(ninePracticeV2Json)], ['practice.wasm', Uint8Array.from(ninePracticeV2Bytes)]]))
       : ctx.cached(step, produce) });
   }
   finally { rmSync(cache, { recursive: true, force: true }); }
