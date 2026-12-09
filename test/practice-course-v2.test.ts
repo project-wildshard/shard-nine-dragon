@@ -7,14 +7,13 @@ import course from '../src/data/grappleCourse.json' with { type: 'json' };
 import { practiceFrame } from '../src/generators/practiceFrame';
 import { ninePracticeV2Bytes, ninePracticeV2Json } from './fixtures/nine-practice-program';
 import { encodeCanonicalJson, hashImmutableBytes } from '@wildshard/sdk/immutable';
-import { lendNinePracticeV1, ninePracticeV1Rows } from './fixtures/nine-practice-v1';
 import { ninePracticeV2 } from './fixtures/nine-practice-v2';
 
 // WASM-HOST H13: the practice course (the sdk's shared course law, checkpoints kind) runs as an ABI v2 projection and
 // answers every event as its ABI 1 build did. One seeded walk of 600 events (steps on, between and off the eleven pads,
-// airborne samples, falls, resets, a save and a resume) runs through the engine's page ReturnProgram on the pinned ABI 1
-// module (test/fixtures/nine-practice-course.wasm) and on the v2 build; each answer and the law's state after it match.
-// V1_RECORDED keeps the ABI 1 walk's sha256, so the proof outlives the engine's ABI 1 host.
+// airborne samples, falls, resets, a save and a resume) runs through the engine's page ReturnProgram on the v2 build.
+// V1_RECORDED is the sha256 of that walk on the retired ABI 1 module, recorded while a host still ran it; HA27 (H26)
+// deleted the module and its lend once no engine ran it, so the recording is the proof.
 const V1_RECORDED = '4c19216e9eda00d8900d355fca38db2a779a8d7476587c3ac4f3296e06af7f64';
 const owners: Scope[] = [];
 afterEach(() => { for (const owner of owners.splice(0)) owner.dispose(); });
@@ -53,12 +52,6 @@ function walk(program: Program, lend: (owner: Scope) => void): unknown[] {
   return record;
 }
 
-/** Does this sdk's engine still run the ABI 1 module? */
-function hostRunsV1(): boolean {
-  const owner = new Scope('nine.practice-v1-probe'); owners.push(owner);
-  try { lendNinePracticeV1(owner); ReturnProgram.page(ninePracticeV1Rows, owner); return true; } catch { return false; }
-}
-
 test('the practice course builds as a v2 projection that lays out in its pages', async () => {
   const { program } = await ninePracticeV2();
   const v2 = program.v2, artifact = v2.artifact;
@@ -91,6 +84,5 @@ test('the course on ABI v2 answers every event as its ABI 1 build did', async ()
   const steps = modern.filter(row => Array.isArray(row) && row[0] === 'step'), finished = steps.filter(row => (row as [string, Record<string, number>])[1]['finish'] === 1);
   expect(steps.length).toBeGreaterThan(400);
   expect(finished.length).toBeGreaterThan(0);
-  if (hostRunsV1()) expect(modern).toEqual(walk(ninePracticeV1Rows, lendNinePracticeV1));
   expect(createHash('sha256').update(JSON.stringify(modern)).digest('hex')).toBe(V1_RECORDED);
 }, 120_000);
