@@ -67,7 +67,8 @@ export function assertCheckpointBaseline(slug, digest, engine) {
   // own passes when the walk ends where it ended on the newest engine recorded for this platform (Nine, Sky Reach,
   // Driftwood and Pine read the same digest from 0.1.65 to 0.1.80); a different digest still fails and is recorded.
   if (want === undefined && newestRecorded(all, slug).has(digest)) {
-    console.log(`checkpoint baseline: ${slug} on ${key} matches the newest recorded engine's digest`);
+    // The digest and its row are printed, so a Linux run that passed this way can still be recorded as its own row.
+    console.log(`checkpoint baseline: ${slug} on ${key} matches the newest recorded engine's digest; its own row: ${JSON.stringify({ [key]: { [slug]: digest } })}`);
     return;
   }
   const entry = JSON.stringify({ [key]: { [slug]: digest } });
