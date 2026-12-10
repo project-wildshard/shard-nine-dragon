@@ -4,7 +4,7 @@
 // Off, the build is byte for byte the shipped one.
 export type HaPort = 'tabs';
 
-const ON: ReadonlySet<HaPort> = new Set<HaPort>();
+const ON: ReadonlySet<HaPort> = new Set<HaPort>(['tabs']);
 
 /** Whether a HOST-AUDIT port is switched on for this build. */
 export function haPort(port: HaPort): boolean {
