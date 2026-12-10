@@ -27,6 +27,7 @@ import ledgerRows from '../data/ledger.json' with { type: 'json' };
 import { parseLedgerRules } from '@wildshard/sdk/ledger';
 import portalStages from '../data/portalStages.json' with { type: 'json' };
 import { portalEntryRows } from './portalEntries';
+import { haPort } from './haPorts';
 import lookGraphs from '../data/lookGraphs.json' with { type: 'json' };
 import presentationGraphs from '../data/scrollGraph.json' with { type: 'json' };
 
@@ -90,10 +91,15 @@ const viewMemory = movers.pages * 65536 * 2;
 // number): this definition's library bytes on 2026-11-20, to which the build adds each later step's growth. Re-recorded
 // 2026-11-25 for QA 11-25 row 46 (J519): the banyan leaf cards are back and the real bars stay, 70.8 MB built. Re-record
 // it when the definition's library grows; the hard ceiling is a shard's 100 MB phone download (J338).
+/** The bag's two tabs, the map first then the gear (the engine spaces its tab orders by ten). */
+const NINE_TAB_ROWS = [{ kind: 'tab', id: 'tab.map', panel: 'map', order: 0 }, { kind: 'tab', id: 'tab.gear', panel: 'gear', order: 10 }] as const;
 const NINE_LIBRARY_ALLOWANCE = 12_106_054;
 const budgets = { ...base.budgets, tier: 'large' as const, sim: { resident: navigationResident+courseMemory, compressed: navigation.files.reduce((sum, file) => sum + file.compressed, 0)+courseBytes }, library: { compressed: charged.reduce((sum, file) => sum + file.compressed, 0), resident: charged.reduce((sum, file) => sum + file.decoded + file.gpu, 0) + viewMemory, downloadAllowance: NINE_LIBRARY_ALLOWANCE } };
 // parseShardfile admits each link against the format's PortalLink schema (strict nodes, bound links, the walked route)
 return { ...base, plumbing, budgets, navigation: navigation.navigation, critical: navigation.critical,
+  // HOST-AUDIT HA28 (switch `tabs`): `bag.tabs` ['map', 'gear'] as the `tab` rows format's ha28-hud-rows writes for it (the
+  // engine's own two tabs, in its order); the manifest's `bag.tabs` stays until the D step. Off is the shipped build.
+  ...haPort('tabs') ? { widgets: [...base.widgets ?? [], ...NINE_TAB_ROWS] } : {},
   // OF31h4: the measured awake tick cost with one player in (engine COST table, SC8)
   serverBudget: { ...base.serverBudget, awakeMicros: 630, memory: base.serverBudget.memory + navigationResident+courseMemory },
   files: [...worldFiles, ...navigation.files, ...heldGraphFiles.files, ...kinds.map(row => row.file), crowd.file].sort((a, b) => a.hash.localeCompare(b.hash)), tiles: nineSlabTransport(world.shardfile.tiles, world.shardfile.files, inputs.scenes.NINE_WORLD_SCENES.libraries, inputs.scenes.NINE_REFINEMENT_SOURCE), library: [...library],
