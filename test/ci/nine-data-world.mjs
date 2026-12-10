@@ -4,18 +4,22 @@ import { planPortalRide } from '@wildshard/sdk/internal/engine/game/shardfile/de
 import { folderHeadlessSections } from '@wildshard/sdk/headless/host/headlessSections';
 import { createNativeHeadlessTape } from '@wildshard/sdk/headless/host/headlessTape';
 import { runHeadlessJourney } from '@wildshard/sdk/headless/host/headlessJourney';
+import { enginePackageUrl } from '@wildshard/sdk/headless';
 import { simPlayerCommand } from '@wildshard/sdk/headless/host/tickProtocol';
 import { restoreSimHost } from '@wildshard/sdk/internal/engine/sim/restore';
 import { createSimSnapshotSerializer, decodeSimSnapshot, snapshotSimHostBytes } from '@wildshard/sdk/headless/sim/snapshot';
 
 const seat = 'actor.player';
+// engine 0.1.137: the grapple tool is lent to the sim as `prepareSimMechanics` (HA5) would load it for a shard that declares one
+const { installGrapple } = await import(new URL('src/server/game/grapple/native.ts', enginePackageUrl).href);
+const mechanics = { grapple: installGrapple };
 
 export function openNineDataWorld({ shard, assets, product, rapier }, snapshot) {
   const sections = folderHeadlessSections(product);
   const portalRide = planPortalRide(product.section('client/plan').features);
   const effects = [];
   const commands = new Map();
-  const ports = { rapier, sections, portalRide, commands: () => commands,
+  const ports = { rapier, sections, mechanics, portalRide, commands: () => commands,
     quest: { fact: (name, actorId) => effects.push({ kind: 'fact', name, actorId }),
       coins: (amount, actorId) => effects.push({ kind: 'coins', amount, actorId }) } };
   const fresh = createShardfileSim(shard, assets, ports);
