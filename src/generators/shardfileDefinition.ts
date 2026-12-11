@@ -91,8 +91,11 @@ const viewMemory = movers.pages * 65536 * 2;
 // number): this definition's library bytes on 2026-11-20, to which the build adds each later step's growth. Re-recorded
 // 2026-11-25 for QA 11-25 row 46 (J519): the banyan leaf cards are back and the real bars stay, 70.8 MB built. Re-record
 // it when the definition's library grows; the hard ceiling is a shard's 100 MB phone download (J338).
-/** The bag's two tabs, the map first then the gear (the engine spaces its tab orders by ten). */
-const NINE_TAB_ROWS = [{ kind: 'tab', id: 'tab.map', panel: 'map', order: 0 }, { kind: 'tab', id: 'tab.gear', panel: 'gear', order: 10 }] as const;
+/** The bag's tabs as the fixed bag drew them: the map first, the gear, then the pack (the engine spaces its tab orders by
+ *  ten). `bag.tabs` names only the map and the gear, but the fixed bag also drew PACK at 30; declared rows draw only what
+ *  they name, so the pack row keeps it (small-looks' DOM proof: without it the 0.0.17 bag lost PACK). */
+const NINE_TAB_ROWS = [{ kind: 'tab', id: 'tab.map', panel: 'map', order: 0 }, { kind: 'tab', id: 'tab.gear', panel: 'gear', order: 10 },
+  { kind: 'tab', id: 'tab.pack', panel: 'pack', order: 30 }] as const;
 const NINE_LIBRARY_ALLOWANCE = 12_106_054;
 const budgets = { ...base.budgets, tier: 'large' as const, sim: { resident: navigationResident+courseMemory, compressed: navigation.files.reduce((sum, file) => sum + file.compressed, 0)+courseBytes }, library: { compressed: charged.reduce((sum, file) => sum + file.compressed, 0), resident: charged.reduce((sum, file) => sum + file.decoded + file.gpu, 0) + viewMemory, downloadAllowance: NINE_LIBRARY_ALLOWANCE } };
 // parseShardfile admits each link against the format's PortalLink schema (strict nodes, bound links, the walked route)
