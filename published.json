@@ -1,9 +1,9 @@
 {
   "nine-dragon-stack": {
-    "version": "0.0.19",
-    "revision": 20,
-    "hash": "1db697dc375f8086a622a24fd113fb0a4c3a2e218f208f058da218fd4ee39068",
-    "channel": "staging",
-    "commit": "5283637e2ce49306843c0812e875a52a8f5c2cc2"
+    "version": "0.0.20",
+    "revision": 21,
+    "hash": "f2660c16f02957648027a4b5b3afceaa701a1fd43f663b1967abb25f426e1535",
+    "channel": "prod",
+    "commit": "30622ea42ec9b7cff739dcf8156030812116384c"
   }
 }
