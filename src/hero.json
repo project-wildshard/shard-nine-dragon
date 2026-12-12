@@ -1,5 +1,5 @@
 {
-  "content": "f89b208acd631f27dd742c0525cbc2eb53e02e4bf2153e382f89353d1e388d14",
+  "content": "7e8d195222968046bcf4b3d6d248b8c046bfcc9e234a6b8a078d2c263e17131d",
   "captured": "2026-12-11T00:57:18.075Z",
   "base": "auto re-stamp: curated art unchanged, content moved (wildshard build)",
   "card": {
@@ -7,5 +7,6 @@
     "thumbs/nine-dragon-stack-portrait.jpg": "ebd36770c10d2aa9945ba923c6bac870de565b81b76b404ca3896a1c9fcca606",
     "thumbs/nine-dragon-stack-landscape.jpg": "43b6afb4e40a157e791fec4cd53de4ce2d57593dea289b0a57485c6c0d58af42"
   },
-  "curated": true
+  "curated": true,
+  "look": "2bf2873ee1aa075c2d380387c2f3f24852a1cab13d37feafad08e22d205dce3d"
 }
