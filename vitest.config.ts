@@ -15,6 +15,8 @@ export default defineConfig({
   plugins: [viteTmpRoot()],
   resolve: { alias: rapierAlias, dedupe: ['three', 'valibot'] },
   test: {
+    // test-caps (2026-12-13): lanes share one machine; Vitest's default is cores minus one. TEST_CONCURRENCY raises it.
+    maxWorkers: Number(process.env.TEST_CONCURRENCY ?? 4),
     execArgv: ['--import', path.resolve('node_modules/@wildshard/sdk/src/sharddev/bake/format-hook.mjs')],
     testTimeout: 30_000,
     environment: 'node',
