@@ -6,7 +6,7 @@ import type { NineSourceSigns } from './signsProgram';
 import signTextures from '../data/signTextureSources.json' with { type: 'json' };
 import rawSignRows from '../data/signView.json' with { type: 'json' };
 import { parseSignView, LayoutRowsSchema, parseSpecimenProfiles } from './sections';
-import { CAST_LIBRARIES, CAST_WELD, castBlobs, castMaterials, castLibrary } from './castSources';
+import { CAST_LIBRARIES, CAST_WELD, WELD_FILES, castBlobs, castMaterials, castLibrary } from './castSources';
 import crowdRows from '../data/crowdModels.json' with { type: 'json' };
 import lodRows from '../data/lod.json' with { type: 'json' };
 import hookRows from '../data/hookSpecimen.json' with { type: 'json' };
@@ -438,14 +438,14 @@ const FIXED_RECIPE = parseWorldScene({ imports: [], scene: { version: 1, root: '
 const FIXED_STEPS = (['open', 'capped'] as const).map(caps => ({ id: `fixed-${caps}`, cube: caps === 'open' ? 'cell' : 'standalone', scene: 'world/scenes/fixed.json',
   geometry: { entries: { library: castLibrary(`entries-${caps}`), model: `entries-${caps}` }, signs: { library: castLibrary('facade-signs'), model: 'facade-signs' } }, materials: { kit: 'kit' } }));
 const pages = worldScenePlacementPages('layout', LAYOUT_PLACEMENTS);
-const NINE_WORLD_SCENES = parseWorldScenes({ version: 1, catalogue: 'models/world-scenes.json', lent, uniforms: [NINE_SHARED], welds: [CAST_WELD, { id: 'fabric', file: 'world/fabric.json' }], placements: [...SET_PLACEMENTS, ...MOVER_PLACEMENTS, ...pages.placements], libraries: [...SIGN_POOL_LIBRARIES, ...CAST_LIBRARIES, ...portalLook.scenes.libraries, library('native'), library('native-refine'), library('native-explorer'), { id: 'shapes', kind: 'owned', models: shapes.map(([id]) => ({ id, file: `world/geometry/${id}.glb` })) }],
+const NINE_WORLD_SCENES = parseWorldScenes({ version: 1, catalogue: 'models/world-scenes.json', lent, uniforms: [NINE_SHARED], welds: [CAST_WELD, { id: 'fabric', file: WELD_FILES.fabric }], placements: [...SET_PLACEMENTS, ...MOVER_PLACEMENTS, ...pages.placements], libraries: [...SIGN_POOL_LIBRARIES, ...CAST_LIBRARIES, ...portalLook.scenes.libraries, library('native'), library('native-refine'), library('native-explorer'), { id: 'shapes', kind: 'owned', models: shapes.map(([id]) => ({ id, file: `world/geometry/${id}.glb` })) }],
   materials: [look('crowd', CROWD_LOOK), ...castMaterials(hookMaterial), ...portalLook.scenes.materials, ...NINE_MATERIAL_LOOKS.map(([id, name]) => look(id, name))],
   steps: [{ id: 'dressing', scene: 'world/scenes/dressing.json', geometry: { ...Object.fromEntries(dressing.map(({ model }) => [model, { library: libraryOf.get(model) ?? signLibrary.get(model) ?? 'shapes', model }])), ...windowStep([0], layout).geometry },
     instanceAttributes: windowStep([0], layout).instanceAttributes,
     materials: Object.fromEntries(recipe.scene.materials.map(row => [row.id, row.id])), publish: { ...windowStep([0], layout).publish, ...Object.fromEntries(['crown-core', 'crown-cards', 'signs', 'neon-boards'].filter(id => dressing.some(row => row.id === id)).map(id => [id, { kind: 'object', part: id }])) } }, ...cardSteps, ...FIXED_STEPS, ...portalLook.scenes.steps] });
 /** the layout placements' files (LAYOUT_PLACEMENTS) */
 const LAYOUT_PLACEMENT_BLOBS: NamedBlob[] = [...pages.files,
-  worldSceneWeldFile('world/fabric.json', FABRIC), nameBlob('world/scenes/fixed.json', 'json', json(FIXED_RECIPE), {jsonSchema:registeredJsonSchema('world/scenes/fixed.json')})];
+  worldSceneWeldFile(WELD_FILES.fabric, FABRIC), nameBlob('world/scenes/fixed.json', 'json', json(FIXED_RECIPE), {jsonSchema:registeredJsonSchema('world/scenes/fixed.json')})];
 
 return { worldRows, SET_TILES, NINE_SCENE_BLOBS, SET_PLACEMENTS, LION_PLACEMENTS, LAYOUT_PLACEMENTS, NINE_WORLD_SCENES, LAYOUT_PLACEMENT_BLOBS };
 }

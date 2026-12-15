@@ -5,6 +5,7 @@ import castRows from '../data/casts.json' with { type: 'json' };
 import crowdRows from '../data/crowdModels.json' with { type: 'json' };
 import lodRows from '../data/lod.json' with { type: 'json' };
 import hookRows from '../data/hookSpecimen.json' with { type: 'json' };
+import { haPort } from './haPorts';
 
 type WorldSceneWeld = ReturnType<typeof parseWorldSceneWeld>;
 
@@ -32,7 +33,10 @@ export function castLibrary(name: string): string { const library = libraries.ge
 export const CAST_LIBRARIES: ({ id: string; kind: string; files: { file: string; parts: string[]; channels: { name: string; source: string; width: number; }[]; }[]; } | { id: string; kind: string; models: { id: string; file: string; }[]; })[] = [...CAST_SOURCES,
   { id: 'cast-hook', kind: 'owned', models: [{ id: 'dragon-hook', file: 'geometry/dragon-hook.glb' }] },
 ];
-export const CAST_WELD = { id: 'casts', file: 'world/casts.json' };
+// HOST-AUDIT HA22 `names`: the welds under the generic `world/welds/<id>` family; off, the shipped fixed names.
+export const WELD_FILES = haPort('names') ? { casts: 'world/welds/casts.json', fabric: 'world/welds/fabric.json' } as const
+  : { casts: 'world/casts.json', fabric: 'world/fabric.json' } as const;
+export const CAST_WELD = { id: 'casts', file: WELD_FILES.casts };
 // the sculpt's file material (its decoded maps, two 1024² bitmaps of 4 MB each, on the GPU only after the first draw, E264)
 // and the hook's brass over its colour and normal maps
 type CastMaterialRows = [
@@ -45,7 +49,7 @@ export function castMaterials(material: HookSpecimen['material']): CastMaterialR
 const migrated = (name: string): boolean => castRows.CROWD_TABLES.includes(name) || name === 'lion' || name.startsWith('lion-') || name.startsWith('dragon-hook-') || crowd.some(key => name === key || name.startsWith(`${key}-`));
 /** Cast and layout resources share one existing admitted scene file. */
 export function castBlobs(extraResources: WorldSceneWeld['resources'] = []): NamedBlob[] {
-  return [worldSceneWeldFile('world/casts.json', parseWorldSceneWeld({ id: 'casts', root: 'dressing.root', nodes: [],
+  return [worldSceneWeldFile(WELD_FILES.casts, parseWorldSceneWeld({ id: 'casts', root: 'dressing.root', nodes: [],
     // the lion's, the crowd's and the hook's casts are world-scenes catalogue sources (generators/worldScenes.ts), not weld handles
     resources: [...names.filter(name => !migrated(name)).map(name => ({ id: `casts.${name}`, kind: 'geometry', source: { library: libraries.get(name), model: name } })), ...extraResources] }))];
 }

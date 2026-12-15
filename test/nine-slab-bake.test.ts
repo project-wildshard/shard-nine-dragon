@@ -13,12 +13,13 @@ import { nativeWholeGeometry } from '@wildshard/sdk/internal/engine/models/nativ
 import { wholeGeometryPieces } from '@wildshard/sdk/internal/engine/game/shardfile/wholeGeometryPieces';
 import { joinWholePieces } from '@wildshard/sdk/bake/wholePieceJoin';
 import { slabGeometryBytes } from '@wildshard/sdk/bake/slabChunks';
+import { WELD_FILES } from '../src/generators/castSources';
 
 // Current source results are the oracle. No historical byte count, hash, geometry total or output is pinned.
 test('Nine staged slabs equal the complete original fine joins, with bounded uploads and frozen bounds', async () => {
   const scene = v.parse(WorldScenesSchema, inputs.scenes.NINE_WORLD_SCENES), library = scene.libraries.find(row => row.kind === 'slabs');
   const source = inputs.scenes.NINE_REFINEMENT_SOURCE;
-  const fabric = inputs.scenes.LAYOUT_PLACEMENT_BLOBS.find(row => row.file.name === 'world/fabric.json');
+  const fabric = inputs.scenes.LAYOUT_PLACEMENT_BLOBS.find(row => row.file.name === WELD_FILES.fabric);
   if (library?.kind !== 'slabs' || source?.kind !== 'whole' || fabric === undefined) throw new Error('Missing staged Nine slab source');
   const weld = parseWorldSceneWeld(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(fabric.bytes)));
   const frames = slabAnchorFrames(weld), quadrants = new Map<string, SlabVisibilityBox>(), chunkBoxes: SlabVisibilityBox[] = [];

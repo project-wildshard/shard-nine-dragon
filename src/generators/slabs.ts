@@ -5,13 +5,14 @@ import { worldSceneRows } from '@wildshard/sdk/worldScenes';
 import type { ProjectGenerationContext } from '@wildshard/sdk/projectGeneration';
 import type { NineSourceWorld } from './worldProgram';
 import type { NineWorldScenes } from './worldScenes';
+import { WELD_FILES } from './castSources';
 
 export type NineSlabScenes = NineWorldScenes & { readonly NINE_REFINEMENT_SOURCE: Parameters<typeof bakeWholeSlabs>[0]['library'] };
 
 /** Bake against complete native bodies; publish only slab-backed fine identities. */
 export async function nineSlabScenes(ctx: Pick<ProjectGenerationContext, 'cached'>, world: NineSourceWorld, scenes: NineWorldScenes): Promise<NineSlabScenes> {
   const source = scenes.NINE_WORLD_SCENES.libraries.find(row => row.kind === 'whole' && row.load === 'refine');
-  const fabric = scenes.LAYOUT_PLACEMENT_BLOBS.find(row => row.file.name === 'world/fabric.json');
+  const fabric = scenes.LAYOUT_PLACEMENT_BLOBS.find(row => row.file.name === WELD_FILES.fabric);
   if (source?.kind !== 'whole' || 'storage' in source || fabric === undefined) throw new Error('Nine slabs need their original fine library and fabric');
   const weld: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(fabric.bytes));
   const shardfile = { ...world.metadata.shardfile, ring: 'cell' as const };
