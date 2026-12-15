@@ -5,6 +5,7 @@ import { staticGlb } from '@wildshard/sdk/bake/glb';
 import { compressGlb } from '@wildshard/sdk/bake/glbCompression';
 import { nameBlob, type NamedBlob } from '@wildshard/sdk/blobs';
 import { portalPlanRows } from './portalEntries';
+import { haPort } from './haPorts';
 
 type WorldScenesSection = ReturnType<typeof parseWorldScenes>;
 
@@ -35,9 +36,12 @@ export function portalLookRows(): { blobs: NamedBlob[]; scenes: WorldScenesSecti
   const shapes = [['ring', new TorusGeometry(plan.ring.r, plan.ring.tube, 8, 48)], ['disc', new CircleGeometry(plan.ring.r - plan.ring.tube * .5, 40)]] as const;
   const blobs = shapes.map(([id, geometry]) => nameBlob(`world/portals/${id}.glb`, 'glb', compressGlb(staticGlb([{ geometry, material, nativeAttributes: true, compactIndex: true }], id))));
   for (const [, geometry] of shapes) geometry.dispose(); material.dispose();
-  return { blobs: [...blobs, ...binary, nameBlob('world/portals/scene.json', 'json', json(scene), {jsonSchema:registeredJsonSchema('world/portals/scene.json')}), nameBlob('world/portals/sparks.json', 'json', json(sparks), { jsonSchema:registeredJsonSchema('world/portals/sparks.json'), dependencies: binary.map(row => row.file.hash) })],
+  // HOST-AUDIT HA22 `names`: generic family names; off, the shipped fixed names.
+  const sceneFile = haPort('names') ? 'world/scenes/portals.json' : 'world/portals/scene.json';
+  const sparksFile = haPort('names') ? 'world/fields/portal-sparks.json' : 'world/portals/sparks.json';
+  return { blobs: [...blobs, ...binary, nameBlob(sceneFile, 'json', json(scene), {jsonSchema:registeredJsonSchema(sceneFile)}), nameBlob(sparksFile, 'json', json(sparks), { jsonSchema:registeredJsonSchema(sparksFile), dependencies: binary.map(row => row.file.hash) })],
     scenes: parseWorldScenes({ version: 1, libraries: [{ id: 'portals', kind: 'owned', models: shapes.map(([id]) => ({ id, file: `world/portals/${id}.glb` })) }],
     materials: ['ring', 'disc', 'sparks'].map(id => ({ id: `portal-${id}`, kind: 'look', look: `nine-portal-${id}` })),
-    steps: [{ id: 'portals', scene: 'world/portals/scene.json', geometry: { ring: { library: 'portals', model: 'ring' }, disc: { library: 'portals', model: 'disc' } },
-      materials: { ring: 'portal-ring', disc: 'portal-disc' }, draws: [{ kind: 'buffered', file: 'world/portals/sparks.json', material: 'portal-sparks', order: 5 }] }] }) };
+    steps: [{ id: 'portals', scene: sceneFile, geometry: { ring: { library: 'portals', model: 'ring' }, disc: { library: 'portals', model: 'disc' } },
+      materials: { ring: 'portal-ring', disc: 'portal-disc' }, draws: [{ kind: 'buffered', file: sparksFile, material: 'portal-sparks', order: 5 }] }] }) };
 }

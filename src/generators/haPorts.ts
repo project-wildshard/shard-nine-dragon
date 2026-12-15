@@ -2,7 +2,9 @@
 // switch, so main keeps building on the pinned sdk until the engine that reads the new rows is live. A switch is on when
 // `WS_HA_PORTS` (comma separated) names it, or when it is in ON below. ON grows at the pin that carries its reader.
 // Off, the build is byte for byte the shipped one.
-export type HaPort = 'tabs';
+// `names` (HOST-AUDIT HA22): the portal scene and sparks under the generic `world/scenes/<id>` and `world/fields/<id>`
+// families, so the format can drop the fixed `world/portals/` names.
+export type HaPort = 'tabs' | 'names';
 
 const ON: ReadonlySet<HaPort> = new Set<HaPort>(['tabs']);
 
