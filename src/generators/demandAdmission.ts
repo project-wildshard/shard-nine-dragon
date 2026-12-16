@@ -1,6 +1,8 @@
+import { FIXED_KITS_FILE } from './bookFiles';
+
 interface FileRow { readonly hash: string; readonly name?: string }
 
-const COLD_FILES = new Set(['geometry/fixed-kits.json', 'practice/card.webp', 'looks/jian-decal-desktop.png',
+const COLD_FILES = new Set([FIXED_KITS_FILE, 'practice/card.webp', 'looks/jian-decal-desktop.png',
   'geometry/layout.json', 'signs/atlas-phone.json', 'signs/atlas-desktop.json']);
 
 /** Volumes already have a selected URL reader. Practice opens its own layout,

@@ -40,6 +40,7 @@ import { CROWD_LOOK } from './crowdGraph';
 import { lightVolumeRows } from './lightVolumes';
 import paint from '../data/paint.json' with { type: 'json' };
 import canopy from '../data/canopy.json' with { type: 'json' };
+import { SCENE_MODELS_FILE } from './bookFiles';
 /** NB8: radians (radius / distance) under which the phone drops a dressing copy. A copy crosses it while the player walks
  *  toward it, so it is where that copy appears: 0.007 (mini-nb8c) put a facade box (radius ~0.15 to 0.19 m) in at 21 to
  *  27 m, 67 pop-ins in a 108 s walk (QA 11-23-b row 10); 0.0015 still put the smallest boxes (~5 cm) in at 34 m. 0.001 is
@@ -246,7 +247,7 @@ const CARD_BLOBS = [...cardFiles].map(([text, file]) => {
   return nameBlob(file, 'json', new TextEncoder().encode(text), { dependencies, ...(jsonSchema===undefined?{}:{jsonSchema}) });
 });
 const portalLook = portalLookRows();
-const NINE_SCENE_BLOBS: NamedBlob[] = [...castBlobs(), ...portalLook.blobs, nameBlob('models/world-scenes.json', 'json', json(catalogue), { jsonSchema: registeredJsonSchema('models/world-scenes.json') }), nameBlob('world/scenes/dressing.json', 'json', json(recipe), {jsonSchema:registeredJsonSchema('world/scenes/dressing.json')}),
+const NINE_SCENE_BLOBS: NamedBlob[] = [...castBlobs(), ...portalLook.blobs, nameBlob(SCENE_MODELS_FILE, 'json', json(catalogue), { jsonSchema: registeredJsonSchema(SCENE_MODELS_FILE) }), nameBlob('world/scenes/dressing.json', 'json', json(recipe), {jsonSchema:registeredJsonSchema('world/scenes/dressing.json')}),
   nameBlob('world/scenes/cards.json', 'json', json(empty), {jsonSchema:registeredJsonSchema('world/scenes/cards.json')}), ...SHAPE_BLOBS, ...cardBuffers.values(), ...CARD_BLOBS];
 const KIT_GRAPHS = { ...architectureGraphs(), ...kitKindGraphs(), [CROWD_LOOK]: crowdGraph() };
 // the painted surfaces' texture array (data/paint.json), the canopy's leaf atlas and the scroll screen, lent to their looks
@@ -438,7 +439,7 @@ const FIXED_RECIPE = parseWorldScene({ imports: [], scene: { version: 1, root: '
 const FIXED_STEPS = (['open', 'capped'] as const).map(caps => ({ id: `fixed-${caps}`, cube: caps === 'open' ? 'cell' : 'standalone', scene: 'world/scenes/fixed.json',
   geometry: { entries: { library: castLibrary(`entries-${caps}`), model: `entries-${caps}` }, signs: { library: castLibrary('facade-signs'), model: 'facade-signs' } }, materials: { kit: 'kit' } }));
 const pages = worldScenePlacementPages('layout', LAYOUT_PLACEMENTS);
-const NINE_WORLD_SCENES = parseWorldScenes({ version: 1, catalogue: 'models/world-scenes.json', lent, uniforms: [NINE_SHARED], welds: [CAST_WELD, { id: 'fabric', file: WELD_FILES.fabric }], placements: [...SET_PLACEMENTS, ...MOVER_PLACEMENTS, ...pages.placements], libraries: [...SIGN_POOL_LIBRARIES, ...CAST_LIBRARIES, ...portalLook.scenes.libraries, library('native'), library('native-refine'), library('native-explorer'), { id: 'shapes', kind: 'owned', models: shapes.map(([id]) => ({ id, file: `world/geometry/${id}.glb` })) }],
+const NINE_WORLD_SCENES = parseWorldScenes({ version: 1, catalogue: SCENE_MODELS_FILE, lent, uniforms: [NINE_SHARED], welds: [CAST_WELD, { id: 'fabric', file: WELD_FILES.fabric }], placements: [...SET_PLACEMENTS, ...MOVER_PLACEMENTS, ...pages.placements], libraries: [...SIGN_POOL_LIBRARIES, ...CAST_LIBRARIES, ...portalLook.scenes.libraries, library('native'), library('native-refine'), library('native-explorer'), { id: 'shapes', kind: 'owned', models: shapes.map(([id]) => ({ id, file: `world/geometry/${id}.glb` })) }],
   materials: [look('crowd', CROWD_LOOK), ...castMaterials(hookMaterial), ...portalLook.scenes.materials, ...NINE_MATERIAL_LOOKS.map(([id, name]) => look(id, name))],
   steps: [{ id: 'dressing', scene: 'world/scenes/dressing.json', geometry: { ...Object.fromEntries(dressing.map(({ model }) => [model, { library: libraryOf.get(model) ?? signLibrary.get(model) ?? 'shapes', model }])), ...windowStep([0], layout).geometry },
     instanceAttributes: windowStep([0], layout).instanceAttributes,

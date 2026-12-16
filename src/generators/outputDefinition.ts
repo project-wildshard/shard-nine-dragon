@@ -38,6 +38,7 @@ import { nineRefinementFiles, nineSlabSourceFiles } from './refinementAdmission'
 import { nineDemandFiles } from './demandAdmission';
 import { nineExplorerDeclarations, NINE_HELD_CARDS } from './explorerDeclarations';
 import heldCards from '../data/heldCards.json' with { type: 'json' };
+import { FIXED_KITS_FILE } from './bookFiles';
 
 /** Complete output ownership before the author CLI resolves the remaining file adapters. */
 export interface NineOutput extends ProjectOutput {
@@ -92,7 +93,7 @@ const emitted = emitNamedBlobs(NINE_SCENE_BLOBS.concat(LAYOUT_PLACEMENT_BLOBS, v
   nameBlob(NINE_HELD_CARDS, 'json', json(heldCards),{jsonSchema:registeredJsonSchema('models/held-cards.json')}),
   nameBlob('looks/silk-weave.r8', 'bin', silkWeaveBytes(), { decoded: 65_536, gpu: 87_381 }),
   nameBlob('looks/plain-weave.r8', 'bin', plainWeaveBytes(), { decoded: 65_536, gpu: 87_381 }),
-  nameBlob('geometry/fixed-kits.json', 'json', json(parseFixedPractice({ practice: grappleCourseScene(course, inputs.courseProgram) })),{jsonSchema:registeredJsonSchema('geometry/fixed-kits.json')}),
+  nameBlob(FIXED_KITS_FILE, 'json', json(parseFixedPractice({ practice: grappleCourseScene(course, inputs.courseProgram) })),{jsonSchema:registeredJsonSchema(FIXED_KITS_FILE)}),
   ...JIAN_GEOMETRY.blobs,
   nameBlob('weapons/jian-row.json', 'json', json({ ...equipmentRows, view: heldView(inputs.held), look: { vm: viewmodelUniforms, post: { ...postGraphRow(postRows()), channels: { group: NINE_FRAME_GROUP, programs: NINE_FRAME_CHANNELS } } } }), { jsonSchema: registeredJsonSchema('weapons/jian-row.json') }),
 ], rawMovers, decalBlobs, inputs.casts.blobs,
@@ -102,5 +103,5 @@ const emitted = emitNamedBlobs(NINE_SCENE_BLOBS.concat(LAYOUT_PLACEMENT_BLOBS, v
   [inputs.courseProgram.blob]));
 
 return { late: [...nineRefinementFiles(NINE_WORLD_SCENES.libraries), ...nineDemandFiles(emitted.files, [...volumes.map(volume => volume.file), ...NINE_SCENE_BLOBS.filter(blob => blob.file.name?.startsWith('world/slabs/')).map(blob => blob.file)])], blobs: [...moverSources,{name:"practice/card.webp",kind:"image",source:"explore/playground-grapple.webp"},...decalSources], namedFiles: emitted.files, assets: new Map([...emitted.assets, ...heldGraphFiles.assets, ...kitKindFiles().map(row => [row.file.hash, row.bytes] as const), [crowdGraphFile().file.hash, crowdGraphFile().bytes], ...sourceAssets]),
-  platform: emitPlatformSections(new Map<PlatformDataSectionName, unknown>([['explore/catalogue', explorer.catalogue], ['ui/strings', strings], ['world/scenes', { ...NINE_WORLD_SCENES, entry: nineWorldEntry(inputs.scenes) }], ['held/arms', heldPrimary], ['actors/return-scripts',[inputs.courseProgram.row]], ['view/modules', [{ id: 'nine.movers', module: `blobs/wasm/${movers.hash}.wasm`, side: 'view', ...MOVERS_OPTIONS.script }]], ['client/plan', {version:1,features:[explorer.sets, practiceCard, {kind:'strings.register'}, {kind:'audio.scene'}, {kind:'world.assembly', rows: nineWorldAssembly(inputs.construction, inputs.scenes), entered: { root: 'nine.root', blocks: ['pieces'] }}, {kind:'view.program', id:'movers', rows: nineMoversView(), module: 'views/movers.wasm'}, {kind:'world.runtime-hooks',overhead:[],bounds:{x:[-250,250],z:[-250,250],outer:{maxAbsXZ:200,floor:-20}}}, {kind:'portal.ride',rows:{director:portals.director,trigger:portals.trigger,fade:portals.fade,veil:portals.veil,landings:portals.landings}}]}]])) };
+  platform: emitPlatformSections(new Map<PlatformDataSectionName, unknown>([['explore/catalogue', explorer.catalogue], ['ui/strings', strings], ['world/scenes', { ...NINE_WORLD_SCENES, entry: nineWorldEntry(inputs.scenes) }], ['held/arms', heldPrimary], ['actors/return-scripts',[inputs.courseProgram.row]], ['view/modules', [{ id: 'nine.movers', module: `blobs/wasm/${movers.hash}.wasm`, side: 'view', ...MOVERS_OPTIONS.script }]], ['client/plan', {version:1,features:[explorer.sets, { ...practiceCard, file: FIXED_KITS_FILE }, {kind:'strings.register'}, {kind:'audio.scene'}, {kind:'world.assembly', rows: nineWorldAssembly(inputs.construction, inputs.scenes), entered: { root: 'nine.root', blocks: ['pieces'] }}, {kind:'view.program', id:'movers', rows: nineMoversView(), module: 'views/movers.wasm'}, {kind:'world.runtime-hooks',overhead:[],bounds:{x:[-250,250],z:[-250,250],outer:{maxAbsXZ:200,floor:-20}}}, {kind:'portal.ride',rows:{director:portals.director,trigger:portals.trigger,fade:portals.fade,veil:portals.veil,landings:portals.landings}}]}]])) };
 }
