@@ -23,6 +23,8 @@ import { emptyShardfile } from '@wildshard/sdk/author';
 import { lowerMaterialGraphs } from '@wildshard/sdk/internal/materialGraphFiles';
 import { parseShardfile, type Shardfile } from '@wildshard/format/shardSchema';
 import NINE_ITEMS from '../data/items.json' with { type: 'json' };
+import NINE_SOURCE_MANIFEST from '../manifest.json' with { type: 'json' };
+import { manifestHeldRows, withHeldArms } from './heldItems';
 import ledgerRows from '../data/ledger.json' with { type: 'json' };
 import { parseLedgerRules } from '@wildshard/sdk/ledger';
 import portalStages from '../data/portalStages.json' with { type: 'json' };
@@ -40,10 +42,14 @@ if (authoredJian === undefined) throw new Error('Missing authored Jian');
 const { profile: strike, ...jian } = authoredJian;
 const firstSlash = strike.moves.combo[0];
 if (firstSlash === undefined) throw new Error('Missing authored Jian strike');
-const items = { ...NINE_ITEMS, rows: [{ ...jian, family: 'kit.melee', view: { ...jian.view, recipe: 'kit.sword' },
+const NINE_FEI_ZHUA = NINE_ITEMS.rows.find(row => row.kind === 'tool');
+if (NINE_FEI_ZHUA === undefined) throw new Error('Missing authored fei zhua');
+// HOST-AUDIT HA14 `items` (heldItems.ts): on, the fei zhua's tool row names its grapple document and the arms hold both
+const items = withHeldArms({ ...NINE_ITEMS, rows: [{ ...jian, family: 'kit.melee', view: { ...jian.view, recipe: 'kit.sword' },
   light: { ...jian.light, damage: strike.damage * firstSlash.damage, cooldown: firstSlash.total + strike.cooldown, range: strike.reach, width: 0.35 },
   heavy: { ...jian.heavy, damage: strike.damage * strike.moves.heavy.damage, cooldown: strike.moves.heavy.total + strike.cooldown, range: strike.reach, width: 0.55 } }],
-  loadout: { ...NINE_ITEMS.loadout, tools: [] } };
+  loadout: { ...NINE_ITEMS.loadout, tools: [] } }, NINE_FEI_ZHUA);
+manifestHeldRows(NINE_SOURCE_MANIFEST.bindings);
 const modes = { ...NINE_MODES, grapple: [{ ...NINE_MODES.grapple[0], ...grapple }] };
 
 // The trusted runtime preserves today's fragment geometry; audio is selected by its declared section. G285: its two feats

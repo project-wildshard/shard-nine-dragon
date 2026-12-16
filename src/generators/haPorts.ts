@@ -5,7 +5,9 @@
 // `names` (HOST-AUDIT HA22): the portal scene and sparks under the generic `world/scenes/<id>` and `world/fields/<id>`
 // families, so the format can drop the fixed `world/portals/` names; the casts and fabric welds under `world/welds/<id>`
 // (lane ha22-2, format 0.117); the model rows and fixed kits under their book folders (bookFiles.ts).
-export type HaPort = 'tabs' | 'names';
+// `items` (HOST-AUDIT HA14, lane nine-items, format 0.118): the held arms on the item rows (heldItems.ts); into ON with
+// src/manifest.json's `sword` and `render` rows renamed to items/held/grapple/fei-zhua.json.
+export type HaPort = 'tabs' | 'names' | 'items';
 
 const ON: ReadonlySet<HaPort> = new Set<HaPort>(['tabs']);
 
