@@ -1,10 +1,11 @@
 import { expect, test } from 'vitest';
+import { FIXED_KITS_FILE } from './bookFiles';
 import { nineDemandFiles } from './demandAdmission';
 
 test('only the explicit demand family leaves the early inventory, without mutating its source', () => {
   const volume = { hash: 'a'.repeat(64), name: 'looks/volume.bin' };
   const files = [volume,
-    { hash: 'b'.repeat(64), name: 'geometry/fixed-kits.json' },
+    { hash: 'b'.repeat(64), name: FIXED_KITS_FILE },
     { hash: 'c'.repeat(64), name: 'practice/card.webp' },
     { hash: 'd'.repeat(64), name: 'looks/jian-decal-desktop.png' },
     { hash: 'e'.repeat(64), name: 'looks/jian-decal-phone.png' },

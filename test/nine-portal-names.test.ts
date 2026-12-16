@@ -21,7 +21,7 @@ test('names on: the portal JSON files are world/scenes/portals and world/fields/
   for (const file of files) expect(registeredJsonContract(file)).toBeDefined();
 });
 
-test('names off: the shipped fixed names', () => {
+test('names is on (format 0.118): a build that names no switch writes the generic portal files', () => {
   vi.stubEnv('WS_HA_PORTS', '');
-  expect(named().files.sort()).toEqual(['world/portals/scene.json', 'world/portals/sparks.json']);
+  expect(named().files.sort()).toEqual(['world/fields/portal-sparks.json', 'world/scenes/portals.json']);
 });

@@ -16,6 +16,6 @@ test('names on: the welds are world/welds/casts and world/welds/fabric', async (
     cast: 'world/welds/casts.json' });
 });
 
-test('names off: the shipped fixed names', async () => {
-  expect(await welds('')).toEqual({ files: { casts: 'world/casts.json', fabric: 'world/fabric.json' }, cast: 'world/casts.json' });
+test('names is on (format 0.118): a build that names no switch writes the weld folder', async () => {
+  expect(await welds('')).toEqual(await welds('names'));
 });

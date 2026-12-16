@@ -16,6 +16,6 @@ test('names on: the books are models/world-scenes/world and geometry/fixed-kits/
   expect(await books('names')).toEqual(['models/world-scenes/world.json', 'geometry/fixed-kits/course.json']);
 });
 
-test('names off: the shipped fixed names', async () => {
-  expect(await books('')).toEqual(['models/world-scenes.json', 'geometry/fixed-kits.json']);
+test('names is on (format 0.118): a build that names no switch writes the book folders', async () => {
+  expect(await books('')).toEqual(['models/world-scenes/world.json', 'geometry/fixed-kits/course.json']);
 });

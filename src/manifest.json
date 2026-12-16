@@ -421,11 +421,11 @@
     },
     "sword": {
       "platform": "graph",
-      "file": "weapons/jian-row.json"
+      "file": "items/held/grapple/fei-zhua.json"
     },
     "render": {
       "platform": "post",
-      "file": "weapons/jian-row.json",
+      "file": "items/held/grapple/fei-zhua.json",
       "field": [
         "look",
         "post"

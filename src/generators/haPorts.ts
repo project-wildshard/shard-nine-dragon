@@ -9,7 +9,9 @@
 // src/manifest.json's `sword` and `render` rows renamed to items/held/grapple/fei-zhua.json.
 export type HaPort = 'tabs' | 'names' | 'items';
 
-const ON: ReadonlySet<HaPort> = new Set<HaPort>(['tabs']);
+// Lane zone-on (0.118, built ahead on a scratch sdk): `names` and `items` go on, each proven tick-equal against the
+// build before it (W4-zone-int.md "zone-on"), with the manifest's `sword` and `render` rows renamed.
+const ON: ReadonlySet<HaPort> = new Set<HaPort>(['tabs', 'names', 'items']);
 
 /** Whether a HOST-AUDIT port is switched on for this build. */
 export function haPort(port: HaPort): boolean {
